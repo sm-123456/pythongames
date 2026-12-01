@@ -19,14 +19,20 @@ def draw():
 
     screen.draw.textbox("Welcome to Quiz Master!",banner,color="black")
     screen.draw.textbox("S\nK\nI\nP",skip,color="black",shadow=(0.5,0.5),scolor="gray")
-    screen.draw.textbox(str(timeramount),timer,color="black",shadow=(0.5,0.5),scolor="gray")
+    
+    if status==True:
+    
+        screen.draw.textbox(str(timeramount),timer,color="black",shadow=(0.5,0.5),scolor="gray")
 
-    screen.draw.textbox(splitquestions[0],display,color="black")
-    screen.draw.textbox(splitquestions[1],button1,color="black")
-    screen.draw.textbox(splitquestions[2],button2,color="black")
-    screen.draw.textbox(splitquestions[3],button3,color="black")
-    screen.draw.textbox(splitquestions[4],button4,color="black")
+        screen.draw.textbox(splitquestions[0],display,color="black")
+        screen.draw.textbox(splitquestions[1],button1,color="black")
+        screen.draw.textbox(splitquestions[2],button2,color="black")
+        screen.draw.textbox(splitquestions[3],button3,color="black")
+        screen.draw.textbox(splitquestions[4],button4,color="black")
 
+    elif status==False:
+        screen.draw.textbox("Game Over!",display,color="black")
+        screen.draw.textbox(("Score: "+str(score)),timer,color="black",shadow=(0.5,0.5),scolor="gray")
 
 
 def update():
@@ -67,13 +73,15 @@ def readsplit():
     global splitquestions
     random.shuffle(questions)
     poppedquestions=questions.pop(0)
-    splitquestions=poppedquestions.split(",") 
+    splitquestions=poppedquestions.split(",")
+    print(splitquestions) 
     
 readsplit()
 
 timeramount=(10)
 
 score=0
+status=True
 
 def timerchange():
     global timeramount
@@ -83,7 +91,6 @@ def timerchange():
 def answerquestion(clickedbutton):
     global score
     if clickedbutton==splitquestions[5]:
-        score+=1
         global timeramount
         if timeramount>0 and len(questions)>0:
             readsplit()
@@ -98,31 +105,43 @@ def answerquestion(clickedbutton):
             endgame()
 
 def on_mouse_down(pos):
+    global score 
     if skip.collidepoint(pos):
         skipquestion()
     elif button1.collidepoint(pos):
-        if splitquestions[5]==1: 
+        if splitquestions[5]=="1\n": 
             answerquestion(1)
+            score+=1
+            print(score)
         else:
             answerquestion(0)
     elif button2.collidepoint(pos): 
-        if splitquestions[5]==2:
+        if splitquestions[5]=="2\n":
             answerquestion(2)   
+            score+=1
+            print(score)
+
         else:
             answerquestion(0)
     elif button3.collidepoint(pos): 
-        if splitquestions[5]==3:
+        if splitquestions[5]=="3\n":
             answerquestion(3)
+            score+=1
+            print(score)
+
         else:
             answerquestion(0)
     elif button4.collidepoint(pos): 
-        if splitquestions[5]==4:
+        if splitquestions[5]=="4\n":
             answerquestion(4)
+            score+=1
+            print(score)
         else:
             answerquestion(0)
 
 def endgame():
-    pass
+    global status
+    status=False
 
 
 clock.schedule_interval(timerchange,1)
